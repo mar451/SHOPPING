@@ -67,6 +67,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Email is required";
                   }
+                  if (!value.contains('@gmail.com')) {
+                      return 'invalid email put valied email';//edit to put @in your email
+                    }
 
                   return null;
                 },
@@ -94,7 +97,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   // bug 7
                   if (value == null || value.isEmpty) {
                     return "Password is required";
-                  }
+                  }   if(value.length<6)return 'enter more';//here i edit the validation if lengh more small
+
                   return null;
                 },
               ),

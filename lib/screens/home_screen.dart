@@ -19,8 +19,8 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+            
+              child: Text(provider.total.toStringAsFixed(2)),//3lshan nktb elraqm decimal 0.00
             ),
           )
         ],
@@ -43,8 +43,11 @@ class HomeScreen extends StatelessWidget {
             title: p.title,
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
+          
+            onTap: () {//this is because route between hone screen and on tap in the card
+              Navigator.push(context, MaterialPageRoute(builder:(context)=>ProductDetailsScreen(product: p)));
+        
+            },
           );
         },
       ),

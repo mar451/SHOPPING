@@ -19,22 +19,24 @@ class _LoginScreenState extends State<LoginScreen> {
   void dispose() {
     // bug 1
     email.dispose();
+    pass.dispose();//bscause mange the data of pass
     super.dispose();
   }
 
   void _login() {
 
     // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+   
 
     if (_formkey.currentState!.validate()) {
 
       //  BUG 3 
-      Navigator.push(
+      Navigator.pushReplacement( //because the user cant be back in login page
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+       ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));//after checking
     }
   }
 
@@ -63,9 +65,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
+                    }
+                    if (!value.contains('@gmail.com')) {
+                      return 'invalid email put valied email';// to put @in your email
                     }
                     return null;
                   },
@@ -82,10 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                   
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid password';//i edited to invalied password
                     }
+                    if(value.length<6)return 'enter more';//here i edit the validation if lengh more small
                     return null;
                   },
                   decoration: InputDecoration(

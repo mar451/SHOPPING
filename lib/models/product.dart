@@ -1,7 +1,7 @@
 class Product {
   final String id;
   final String title;
-  final String price; //bug 14 
+  final double price; //3lshan de requirment
   final String imageUrl;
   final String description;
 
