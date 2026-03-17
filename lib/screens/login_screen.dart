@@ -17,25 +17,25 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    // bug 1
+    pass.dispose();
     email.dispose();
     super.dispose();
   }
 
   void _login() {
 
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
+  
+    
 
     if (_formkey.currentState!.validate()) {
 
-      //  BUG 3 
+     
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
-    }
+    }ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
   }
 
   @override
@@ -63,10 +63,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    if(!value.contains('@'))return 'put @';//3
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -82,10 +83,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                   
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid pass';//4
                     }
+                    if(value.length<6)return 'put more';//5
                     return null;
                   },
                   decoration: InputDecoration(
